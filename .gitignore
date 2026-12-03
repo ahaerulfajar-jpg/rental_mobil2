@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment / local secrets
+/config/local.php
+.env
+.env.*
+!.env.example
+
+# Logs & runtime
+/storage/logs/*
+!/storage/logs/.gitkeep
+*.log
+
+# Backups & database dumps (may contain customer data)
+/storage/backups/*
+!/storage/backups/.gitkeep
+/*.sql
+/*.sqlite
+/*.db
+
+# Local screenshots / one-off artifacts
+/Screenshot *.png
+
+# Temporary files
+*.tmp
+*.bak
+*.cache

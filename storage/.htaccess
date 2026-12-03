@@ -1,0 +1,17 @@
+# Folder penyimpanan internal (log & backup).
+# Tidak boleh diakses lewat browser.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+Options -Indexes
+IndexIgnore *
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

@@ -1,0 +1,110 @@
+# Konfigurasi Apache untuk CV. Simpati Trans.
+#
+# Halaman 404 kustom ditangani lewat rewrite (bukan ErrorDocument) agar
+# body halaman tidak diganti oleh Apache. Path relatif sehingga tetap
+# benar saat aplikasi dipindah ke root domain.
+
+Options -Indexes -MultiViews
+
+# ---------- Tolak file sensitif walau aturan folder tidak terbaca ----------
+<FilesMatch "\.(sql|log|bak|old|orig|ini|env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ---------- Header keamanan dasar ----------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---------- Kompresi (mod_deflate) ----------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json text/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/xml application/rss+xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+
+    # Jangan kompres file yang sudah terkompresi.
+    SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|webp|avif|zip|gz|rar|7z|mp4|mp3|woff2?)$ no-gzip dont-vary
+
+    <IfModule mod_headers.c>
+        Header append Vary Accept-Encoding
+    </IfModule>
+</IfModule>
+
+# ---------- Cache aset statis (mod_expires) ----------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 hour"
+
+    # CSS/JS tidak memakai versi di URL, jadi jangan terlalu lama.
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+
+    # Gambar dan font jarang berubah.
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType font/woff "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ---- URL bersih (tanpa .php) ----
+    # Redirect 301: /nama.php -> /nama (hanya GET/HEAD, agar POST form aman).
+    # artikel-detail.php?slug=x -> /artikel/x (cantik + 301)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+    RewriteCond %{THE_REQUEST} \s/+artikel-detail\.php[\s?] [NC]
+    RewriteCond %{QUERY_STRING} ^slug=([A-Za-z0-9_-]+)$ [NC]
+    RewriteRule ^artikel-detail\.php$ /artikel/%1? [R=301,L,NC]
+
+    # index.php -> / (root aplikasi)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[\s?] [NC]
+    RewriteRule ^(.*/)?index\.php$ /%1 [R=301,L,NE]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+    RewriteCond %{THE_REQUEST} \s/+(.+)\.php[\s?] [NC]
+    RewriteRule ^(.+)\.php$ /$1 [R=301,L,NE]
+
+    # Jangan ganggu file, folder, dan aset yang memang ada.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # URL ramah untuk crawler (file aslinya robots.php / sitemap.php).
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # Artikel detail cantik: /artikel/<slug> -> artikel-detail.php?slug=<slug>
+    RewriteRule ^artikel/([A-Za-z0-9_-]+)/?$ artikel-detail.php?slug=$1 [L,QSA,NC]
+
+    # /nama -> nama.php (termasuk di subfolder seperti admin/login)
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L]
+
+    # Semua path yang tidak ada diarahkan ke halaman 404 kustom.
+    RewriteRule ^ 404.php [L]
+
+    # ---- AKTIFKAN SAAT PRODUKSI (jangan dinyalakan di localhost/XAMPP) ----
+    # Pilih salah satu blok di bawah sesuai domain resmi, lalu sesuaikan juga
+    # pengaturan "Domain Kanonis" di menu admin SEO.
+    #
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    #
+    # RewriteCond %{HTTP_HOST} !^simpatitrans\.com$ [NC]
+    # RewriteRule ^ https://simpatitrans.com%{REQUEST_URI} [L,R=301]
+</IfModule>

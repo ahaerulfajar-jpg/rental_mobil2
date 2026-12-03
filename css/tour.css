@@ -1,0 +1,480 @@
+/* =========================================================
+   CV. SIMPATI TRANS — Halaman Tour Wisata & Hotel (tour.css)
+   CSS khusus halaman tour.html. Komponen umum (tombol, section,
+   footer, navbar) tetap dari css/style.css.
+   ========================================================= */
+
+/* ---------- Progress bar atas ---------- */
+.scroll-prog {
+  position: fixed; top: 0; left: 0;
+  height: 4px; width: 0;
+  background: var(--grad-red);
+  border-radius: 0 4px 4px 0;
+  z-index: 9999;
+  transition: width .1s linear;
+}
+
+/* ---------- Hero halaman ---------- */
+.page-hero {
+  text-align: left;
+  padding: 4.6rem 0 5.6rem;
+  isolation: isolate;
+}
+.page-hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: url("../assets/ikon makassar lanscape.jpg") center/cover no-repeat;
+  transform: scale(1.03);
+  filter: saturate(1.1) brightness(.95);
+}
+.page-hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(100deg, rgba(2,21,51,.93) 8%, rgba(3,31,78,.74) 50%, rgba(7,70,176,.34) 100%),
+    linear-gradient(to top, rgba(2,21,51,.75), transparent 55%);
+}
+.page-hero-blobs { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.page-hero-blobs span { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .45; }
+.page-hero-blobs span:nth-child(1) { width: 220px; height: 220px; background: radial-gradient(circle at 30% 30%, #ff8a3d, #810404); top: -70px; left: -40px; animation: floaty 9s ease-in-out infinite; }
+.page-hero-blobs span:nth-child(2) { width: 150px; height: 150px; background: radial-gradient(circle at 30% 30%, #4f8dff, #01218f); bottom: -50px; right: 10%; animation: floaty 7s ease-in-out infinite 1s; }
+.page-hero-blobs span:nth-child(3) { width: 80px;  height: 80px;  background: radial-gradient(circle at 30% 30%, #ffd166, #f8430a); top: 30%; right: 26%; animation: floaty 11s ease-in-out infinite .5s; }
+.page-hero-grid { position: relative; z-index: 3; }
+.page-hero h1 { color: #fff; font-size: clamp(2rem, 4.5vw, 3.1rem); margin-bottom: .7rem; }
+.page-hero p { color: #cfe0ff; max-width: 660px; font-size: 1.02rem; }
+
+.breadcrumb {
+  display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+  color: #9fc1ff; font-weight: 600; margin-bottom: 1rem;
+}
+.breadcrumb a { color: #cfe0ff; }
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb span { opacity: .55; }
+
+/* wave putih di bawah hero */
+.page-hero::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 60c180 32 360 32 720 0s540-32 720 0v30H0V60z'/%3E%3Cpath fill='%23ffffff' opacity='.55' d='M0 74c240 22 480 22 720 0s480-22 720 0v16H0V74z'/%3E%3C/svg%3E") bottom center/100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Tab sticky: Tour Wisata | Hotel ---------- */
+.tour-tabs {
+  position: sticky; top: 78px; z-index: 90;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 .4rem 1.2rem rgba(3,31,78,.06);
+}
+.tour-tabs-inner {
+  display: flex; align-items: center; gap: .4rem;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.tour-tabs-inner::-webkit-scrollbar { display: none; }
+.tab-pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  flex: none; white-space: nowrap;
+  padding: 1.05rem 1.3rem;
+  font-family: var(--font-head); font-weight: 700; font-size: .95rem;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  transition: .3s;
+}
+.tab-pill svg { width: 17px; height: 17px; }
+.tab-pill:hover { color: var(--navy-2); }
+.tab-pill.active { color: var(--navy); border-bottom-color: var(--red); }
+.tabs-note {
+  margin-left: auto; font-size: .8rem; color: #9aa3b5; font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* ---------- Galeri destinasi ---------- */
+.dest-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+
+.dest-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  transition: .4s;
+}
+.dest-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+
+.dest-gallery {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 6px; background: var(--bg-soft);
+}
+.g-item {
+  position: relative; display: block; width: 100%;
+  aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: .5rem; background: #e9eef7; padding: 0; cursor: zoom-in;
+}
+.g-item.g-main { grid-column: span 2; aspect-ratio: 16 / 8.6; }
+.g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.3,1); }
+.g-item:hover img { transform: scale(1.07); }
+.g-item::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(2,21,51,.55), transparent 45%);
+  opacity: .75; transition: .35s;
+}
+.g-item:hover::before { opacity: .95; }
+.g-zoom {
+  position: absolute; right: .6rem; bottom: .55rem; z-index: 2;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,255,255,.9); color: var(--navy);
+  display: grid; place-items: center;
+  transform: translateY(6px); opacity: 0; transition: .35s;
+}
+.g-item:hover .g-zoom { transform: none; opacity: 1; }
+.g-zoom svg { width: 15px; height: 15px; }
+.g-count {
+  position: absolute; top: .65rem; right: .65rem; z-index: 2;
+  display: inline-flex; align-items: center; gap: .35rem;
+  background: rgba(3,31,78,.82); color: #fff;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+  padding: .28rem .65rem; border-radius: 50rem;
+  backdrop-filter: blur(4px);
+}
+.g-count svg { width: 13px; height: 13px; }
+
+.dest-body { padding: 1.5rem 1.6rem 1.7rem; display: flex; flex-direction: column; flex: 1; }
+.dest-tag {
+  align-self: flex-start;
+  font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--red); background: var(--red-soft);
+  padding: .28rem .75rem; border-radius: 50rem; margin-bottom: .7rem;
+}
+.dest-body h3 { font-size: 1.32rem; margin-bottom: .55rem; }
+.dest-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin-bottom: .8rem; }
+.dest-meta span {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .83rem; font-weight: 600; color: var(--navy-2);
+}
+.dest-meta svg { width: 15px; height: 15px; flex: none; }
+.dest-body p { font-size: .95rem; }
+.dest-fac { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.dest-fac li {
+  font-size: .76rem; font-weight: 700; color: var(--steel);
+  background: var(--bg-soft); border: 1px solid var(--line);
+  padding: .3rem .7rem; border-radius: 50rem;
+}
+.dest-foot { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: auto; padding-top: 1.3rem; }
+
+/* ---------- Kartu kuliner ---------- */
+.kuliner-section {
+  background: linear-gradient(180deg, #fff7f0 0%, #fffdfb 55%, #ffffff 100%);
+}
+.kuliner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.kuliner-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  transition: .4s;
+}
+.kuliner-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+
+/* Galeri kartu: 1 foto lebar di atas + 2 foto berdampingan di bawah */
+.kuliner-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px 16px 6px;
+}
+.kuliner-media {
+  position: relative;
+  aspect-ratio: 12 / 7;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f2e7db;
+}
+.kuliner-media-main {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 7;
+}
+.kuliner-media img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform .55s cubic-bezier(.2,.7,.3,1);
+}
+.kuliner-media:hover img { transform: scale(1.06); }
+.kuliner-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(2,21,51,.45), transparent 42%);
+  pointer-events: none;
+}
+.kuliner-media-extra::after { display: none; }
+.kuliner-badge {
+  position: absolute; left: .75rem; bottom: .7rem; z-index: 2;
+  display: inline-flex; align-items: center;
+  background: rgba(3,31,78,.86); color: #fff;
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: .3rem .7rem; border-radius: 50rem;
+  backdrop-filter: blur(4px);
+}
+
+.kuliner-main {
+  position: relative; z-index: 0;
+  display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none;
+  cursor: zoom-in; text-align: inherit;
+}
+.kuliner-main:focus-visible { outline: 3px solid #ffb27a; outline-offset: -3px; }
+.kuliner-zoom {
+  position: absolute; top: .7rem; right: .7rem; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(3,31,78,.72); color: #fff;
+  backdrop-filter: blur(4px);
+  opacity: 0; transform: translateY(-4px);
+  transition: .25s ease;
+  pointer-events: none;
+}
+.kuliner-zoom svg { width: 17px; height: 17px; }
+.kuliner-media:hover .kuliner-zoom,
+.kuliner-main:focus-visible .kuliner-zoom { opacity: 1; transform: none; }
+@media (hover: none) {
+  .kuliner-zoom { opacity: 1; transform: none; }
+}
+
+.kuliner-map {
+  margin-top: 1rem;
+  border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; background: #eef2f6; line-height: 0;
+}
+.kuliner-map iframe { display: block; width: 100%; height: 160px; border: 0; }
+.kuliner-map-note {
+  display: flex; align-items: flex-start; gap: .35rem;
+  margin-top: .55rem;
+  font-size: .75rem; font-weight: 600; line-height: 1.5;
+  color: var(--steel);
+}
+.kuliner-map-note svg { width: 14px; height: 14px; flex: none; margin-top: .12rem; }
+.kuliner-map-link {
+  display: inline-flex; align-items: center; gap: .3rem;
+  margin-right: auto; white-space: nowrap;
+  font-size: .8rem; font-weight: 700; color: var(--navy);
+}
+.kuliner-map-link svg { width: 14px; height: 14px; flex: none; }
+.kuliner-map-link:hover { color: var(--blue); text-decoration: underline; }
+
+.kuliner-body { padding: 1.25rem 1.3rem 1.35rem; display: flex; flex-direction: column; flex: 1; }
+.kuliner-body h3 { font-size: 1.14rem; line-height: 1.35; margin-bottom: .55rem; }
+.kuliner-meta { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-bottom: .65rem; }
+.kuliner-meta span {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-size: .78rem; font-weight: 600; color: var(--navy-2);
+}
+.kuliner-meta svg { width: 14px; height: 14px; flex: none; }
+.kuliner-body p { font-size: .9rem; line-height: 1.65; }
+.kuliner-fac { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.kuliner-fac li {
+  font-size: .72rem; font-weight: 700; color: var(--steel);
+  background: #fdf4ec; border: 1px solid #f3e2d4;
+  padding: .28rem .65rem; border-radius: 50rem;
+}
+.kuliner-foot {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin-top: auto; padding-top: 1.1rem;
+}
+.kuliner-foot .btn { flex: 1 1 auto; justify-content: center; padding-left: .8rem; padding-right: .8rem; }
+
+/* callout setelah grid destinasi */
+.tour-note {
+  margin-top: 2.2rem;
+  background: var(--grad); color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 1.7rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.4rem; flex-wrap: wrap;
+  position: relative; overflow: hidden;
+}
+.tour-note::after {
+  content: ""; position: absolute; right: -60px; top: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+.tour-note h3 { color: #fff; font-size: 1.2rem; margin-bottom: .3rem; }
+.tour-note p { color: #cfe0ff; font-size: .93rem; max-width: 640px; }
+.tour-note .btn { position: relative; z-index: 2; }
+
+/* ---------- Kartu hotel ---------- */
+.hotel-list { display: grid; gap: 1.8rem; }
+.hotel-card {
+  background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  grid-template-rows: auto auto;
+  align-items: stretch;
+  transition: .4s;
+}
+.hotel-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+.hotel-media {
+  grid-column: 2; grid-row: 1;
+  position: relative;
+  height: 100%; min-height: 220px; overflow: hidden; background: var(--navy);
+}
+.hotel-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
+.hotel-card:hover .hotel-media img { transform: scale(1.05); }
+.hotel-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(1,18,48,0) 40%, rgba(1,18,48,.72));
+  pointer-events: none;
+}
+.hm-label {
+  position: absolute; left: 1.4rem; bottom: 1rem; z-index: 1;
+  color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0,0,0,.45);
+}
+
+.hotel-info { grid-column: 1; grid-row: 1 / span 2; padding: 2rem; display: flex; flex-direction: column; }
+.hotel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.hotel-top h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.hotel-kind { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.hotel-star {
+  flex: none; display: inline-flex; align-items: center; gap: .4rem;
+  background: linear-gradient(120deg, #ffb400, #f8430a); color: #fff;
+  font-size: .78rem; font-weight: 800; letter-spacing: .04em;
+  padding: .35rem .8rem; border-radius: 50rem;
+  box-shadow: 0 .5rem 1rem rgba(248,67,10,.28);
+  text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+a.hotel-star:hover, a.hotel-star:focus-visible {
+  color: #fff; transform: translateY(-2px);
+  box-shadow: 0 0 0 3px rgba(248,67,10,.22), 0 .7rem 1.3rem rgba(248,67,10,.4);
+  filter: brightness(1.05);
+}
+a.hotel-star:focus-visible { outline: 2px solid #101c33; outline-offset: 2px; }
+.hotel-star svg { width: 14px; height: 14px; }
+.hotel-desc { font-size: .95rem; margin-top: .9rem; }
+
+.hotel-fas { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.hotel-fas li {
+  font-size: .76rem; font-weight: 700; color: var(--navy-2);
+  background: #eef4ff; border: 1px solid #dbe7ff;
+  padding: .3rem .72rem; border-radius: 50rem;
+}
+
+.hotel-rows { margin-top: 1.2rem; display: grid; gap: .75rem; }
+.h-row { display: flex; gap: .8rem; align-items: flex-start; }
+.h-row .h-ico {
+  flex: none; width: 38px; height: 38px; border-radius: .6rem;
+  background: var(--bg-soft); color: var(--navy-2);
+  display: grid; place-items: center; border: 1px solid var(--line);
+}
+.h-row .h-ico svg { width: 17px; height: 17px; }
+.h-row small {
+  display: block; font-size: .72rem; letter-spacing: .12em;
+  text-transform: uppercase; color: #9aa3b5; font-weight: 700; margin-bottom: .12rem;
+}
+.h-row b { display: block; font-size: .93rem; color: var(--ink); line-height: 1.5; font-weight: 600; }
+.hotel-foot { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: auto; padding-top: 1.4rem; }
+
+/* peta google maps */
+.hotel-map { grid-column: 2; grid-row: 2; position: relative; min-height: 280px; background: var(--bg-soft); }
+.hotel-map iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; display: block; filter: saturate(1.02);
+}
+.map-label {
+  position: absolute; left: .8rem; bottom: .8rem; z-index: 2;
+  background: rgba(255,255,255,.94); color: var(--navy);
+  font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: .35rem .8rem; border-radius: 50rem;
+  box-shadow: var(--shadow); pointer-events: none;
+}
+
+/* ---------- Lightbox galeri ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 9990;
+  background: rgba(3,12,28,.94);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: .3s;
+  backdrop-filter: blur(6px);
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lb-stage {
+  max-width: min(1100px, 90vw); text-align: center;
+  transform: scale(.96); transition: .3s;
+}
+.lightbox.open .lb-stage { transform: none; }
+.lb-stage img {
+  max-width: 100%; max-height: 74vh;
+  border-radius: .7rem; box-shadow: 0 2rem 5rem rgba(0,0,0,.6);
+  margin: 0 auto; object-fit: contain;
+}
+.lb-cap {
+  color: #dbe7ff; font-size: .9rem; margin-top: .9rem;
+  display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap;
+}
+.lb-cap b { color: #fff; }
+.lb-count {
+  color: #9fc1ff; font-size: .78rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  background: rgba(255,255,255,.1); padding: .18rem .6rem; border-radius: 50rem;
+}
+.lb-btn {
+  position: absolute; z-index: 3;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,.12); color: #fff;
+  border: 1px solid rgba(255,255,255,.28);
+  display: grid; place-items: center; transition: .3s;
+}
+.lb-btn:hover { background: #fff; color: var(--navy); transform: scale(1.08); }
+.lb-btn svg { width: 22px; height: 22px; }
+.lb-close { top: 22px; right: 22px; }
+.lb-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 22px; top: 50%; transform: translateY(-50%); }
+.lb-prev:hover, .lb-next:hover { transform: translateY(-50%) scale(1.08); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1100px) {
+  .kuliner-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 980px) {
+  .page-hero { padding: 3.8rem 0 4.6rem; }
+  .dest-grid { grid-template-columns: 1fr; }
+  .kuliner-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .hotel-card { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+  .hotel-media { grid-column: 1; grid-row: 1; height: 180px; min-height: 180px; }
+  .hotel-info { grid-column: 1; grid-row: 2; order: unset; }
+  .hotel-map { grid-column: 1; grid-row: 3; min-height: 280px; order: unset; }
+  .tour-tabs { top: 78px; }
+  .tab-pill { padding: .95rem 1rem; font-size: .9rem; }
+  .tabs-note { display: none; }
+}
+@media (max-width: 640px) {
+  .dest-body { padding: 1.3rem 1.2rem 1.4rem; }
+  .kuliner-grid { grid-template-columns: 1fr; }
+  .kuliner-body { padding: 1.2rem 1.15rem 1.3rem; }
+  .hotel-info { padding: 1.5rem 1.3rem; }
+  .dest-foot .btn, .hotel-foot .btn, .kuliner-foot .btn { flex: 1; justify-content: center; }
+  .tour-note { padding: 1.4rem 1.3rem; }
+  .tour-tabs { top: calc(68px + env(safe-area-inset-top)); }
+  .tab-pill { min-height: 48px; }
+  .hotel-star { min-height: 40px; }
+  .lb-btn { width: 40px; height: 40px; }
+  .lb-prev { left: 10px; }
+  .lb-next { right: 10px; }
+  .lb-close { top: 14px; right: 14px; }
+  .lb-stage img { max-height: 66vh; }
+}
+@media (max-width: 360px) {
+  .tab-pill { padding-left: .8rem; padding-right: .8rem; }
+  .tab-pill svg { display: none; }
+}

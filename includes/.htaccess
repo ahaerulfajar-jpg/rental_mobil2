@@ -1,0 +1,16 @@
+# Berkas internal (partial halaman & fungsi).
+# Hanya boleh di-include oleh skrip lain, tidak untuk diakses langsung.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
