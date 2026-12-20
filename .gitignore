@@ -28,6 +28,9 @@ desktop.ini
 # Local screenshots / one-off artifacts
 /Screenshot *.png
 
+# Generated deployment package (may contain server config)
+/dist/
+
 # Temporary files
 *.tmp
 *.bak
