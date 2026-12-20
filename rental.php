@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/config/app.php';
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/tracking.php';
 $rentalVehicles = get_armada(null, true);
 $rentalFaqs = get_faqs();
 $waNumber = wa_number();
@@ -29,6 +30,7 @@ $seo = seo_page_meta('rental', [
 <!DOCTYPE html>
 <html lang="<?= e(current_lang()) ?>" data-translation-mode="<?= e(translation_mode()) ?>">
 <head>
+  <?php tracking_head(); ?>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= e($seo['title']) ?></title>
@@ -56,6 +58,7 @@ $seo = seo_page_meta('rental', [
   <meta name="theme-color" content="#031f4e">
 </head>
 <body>
+  <?php tracking_body_open(); ?>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <div class="scroll-prog" id="scrollProg"></div>
   <?php require __DIR__ . '/includes/icons.php'; ?>

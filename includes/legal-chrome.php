@@ -6,6 +6,7 @@
 
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/tracking.php';
 
 if (!function_exists('legal_chrome_context')) {
     function legal_chrome_context(): array
@@ -47,6 +48,7 @@ if (!function_exists('legal_document_head')) {
 <!DOCTYPE html>
 <html lang="<?= e(current_lang()) ?>" data-translation-mode="<?= e(translation_mode()) ?>">
 <head>
+  <?php tracking_head(); ?>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= e($title) ?></title>
@@ -74,6 +76,7 @@ if (!function_exists('legal_document_head')) {
   <meta name="theme-color" content="#031f4e">
 </head>
 <body>
+  <?php tracking_body_open(); ?>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <div class="scroll-prog" id="scrollProg"></div>
   <?php require __DIR__ . '/icons.php'; ?>

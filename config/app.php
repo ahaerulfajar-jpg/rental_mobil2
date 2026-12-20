@@ -322,8 +322,8 @@ if (!function_exists('send_security_headers')) {
             "font-src 'self' data: https://fonts.gstatic.com",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com",
             "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.googletagmanager.com https://www.google-analytics.com",
-            "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google-analytics.com",
-            "frame-src https://translate.google.com",
+            "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com",
+            "frame-src 'self' https://translate.google.com https://www.googletagmanager.com",
             "worker-src 'self' blob:",
         ]);
         header('Content-Security-Policy-Report-Only: ' . $csp);

@@ -11,6 +11,7 @@ $error = '';
 $globalKeys = [
     'seo_gsc_verification' => 'Kode Verifikasi Google Search Console',
     'seo_bing_verification' => 'Kode Verifikasi Bing Webmaster Tools',
+    'gtm_id' => 'Google Tag Manager ID',
     'seo_default_og_image' => 'Gambar OG Default',
     'seo_canonical_domain' => 'Domain Kanonis',
 ];
@@ -39,12 +40,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        $gtmId = strtoupper(trim((string)($_POST['gtm_id'] ?? '')));
+        if ($gtmId !== '' && !preg_match('/^GTM-[A-Z0-9]{4,12}$/', $gtmId)) {
+            throw new RuntimeException('Format Google Tag Manager ID tidak valid. Contoh: GTM-KZSDP4ZT.');
+        }
+
         $pdo->beginTransaction();
 
         $stmtSetting = $pdo->prepare('INSERT INTO rental_settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
         foreach ($globalKeys as $key => $label) {
             $value = trim($_POST[$key] ?? '');
             if ($key === 'seo_canonical_domain') $value = $domain;
+            if ($key === 'gtm_id') $value = $gtmId;
             $stmtSetting->execute([$key, $value]);
         }
 
@@ -108,11 +115,13 @@ admin_header('SEO Website', 'seo');
             <?php foreach ($globalKeys as $key => $label): ?>
             <div class="field full">
                 <label><?= h($label) ?></label>
-                <input name="<?= h($key) ?>" value="<?= h($settings[$key] ?? '') ?>"<?= $key === 'seo_canonical_domain' ? ' placeholder="simpatitrans.com"' : '' ?>>
+                <input name="<?= h($key) ?>" value="<?= h($settings[$key] ?? ($key === 'gtm_id' ? 'GTM-KZSDP4ZT' : '')) ?>"<?= $key === 'seo_canonical_domain' ? ' placeholder="simpatitrans.com"' : '' ?>>
                 <?php if ($key === 'seo_gsc_verification'): ?>
                 <small class="muted">Isi dengan token dari Google Search Console → Pengaturan Verifikasi → Meta tag HTML.</small>
                 <?php elseif ($key === 'seo_bing_verification'): ?>
                 <small class="muted">Isi dengan kode dari Bing Webmaster Tools → HTML meta tag (tanpa tag &lt;meta&gt;).</small>
+                <?php elseif ($key === 'gtm_id'): ?>
+                <small class="muted">Container ID dari GTM → Admin → Install Google Tag Manager. Kosongkan untuk menonaktifkan pelacakan.</small>
                 <?php elseif ($key === 'seo_default_og_image'): ?>
                 <small class="muted">Path relatif dari root website, misalnya <code>assets/ikon makassar lanscape.jpg</code>.</small>
                 <?php else: ?>
